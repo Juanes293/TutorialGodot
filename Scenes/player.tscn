@@ -1,0 +1,66 @@
+[gd_scene format=3 uid="uid://po51076alk1i"]
+
+[ext_resource type="Script" uid="uid://c3dlx17chm2p0" path="res://scripts/player.gd" id="1_fkybt"]
+[ext_resource type="Texture2D" uid="uid://cf7enuykiiyov" path="res://art/playerGrey_up1.png" id="1_vgqql"]
+[ext_resource type="Texture2D" uid="uid://b5728kqoy2p43" path="res://art/playerGrey_up2.png" id="2_fkybt"]
+[ext_resource type="Texture2D" uid="uid://dwv2r0lwyr1lg" path="res://art/playerGrey_walk1.png" id="3_x3wgy"]
+[ext_resource type="Texture2D" uid="uid://cdy4eh8g2qg4f" path="res://art/playerGrey_walk2.png" id="4_3smsa"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8erm5"]
+atlas = ExtResource("1_vgqql")
+region = Rect2(0, 0, 108, 135)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f1ek2"]
+atlas = ExtResource("2_fkybt")
+region = Rect2(0, 0, 111, 120)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tx1dd"]
+atlas = ExtResource("3_x3wgy")
+region = Rect2(0, 0, 108, 135)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gymyn"]
+atlas = ExtResource("4_3smsa")
+region = Rect2(0, 0, 107, 127)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_cbq0l"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8erm5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f1ek2")
+}],
+"loop": 1,
+"name": &"up",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tx1dd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gymyn")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_qa1rg"]
+radius = 27.0
+height = 68.0
+
+[node name="Player" type="Area2D" unique_id=1049924396]
+script = ExtResource("1_fkybt")
+metadata/_edit_group_ = true
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=348753811]
+scale = Vector2(0.5, 0.5)
+sprite_frames = SubResource("SpriteFrames_cbq0l")
+animation = &"up"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1182032694]
+shape = SubResource("CapsuleShape2D_qa1rg")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
